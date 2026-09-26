@@ -20,7 +20,8 @@ the active Omarchy theme and bar settings; the pictured palette is not hard-code
 
 ## Requirements
 
-An Omarchy installation with the Quattro shell and `omarchy plugin` commands.
+An Omarchy installation with the Quattro shell, `omarchy plugin` commands,
+and support for `omarchy.clonedFrom` widget replacement.
 This is a Quickshell plugin, not a Waybar module.
 
 The plugin uses the shell's `qs.Commons` and `qs.Ui` components, Qt Quick,
@@ -47,9 +48,28 @@ omarchy plugin add https://github.com/daniellopez12/just-right-weather.git --ena
 ```
 
 The permanent plugin ID is `io.github.daniellopez12.just-right-weather`.
-It is a standalone bar widget, not an override of `omarchy.weather`; installing
-it does not disable your existing weather widget. If both appear, disable the
-old widget explicitly through Omarchy's plugin controls.
+For new installations, enabling it replaces the built-in `omarchy.weather`
+bar entry instead of adding a second weather icon. The standard interactive
+installer asks which section to use: **left, center, or right**. Selecting a
+section places Just Right Weather there and removes the built-in entry, while
+preserving its settings. Omarchy chooses the position within that section;
+even selecting the original section can change the icon's order.
+
+If no placement is supplied (for example, when enabling later with
+`omarchy plugin enable io.github.daniellopez12.just-right-weather`), the original
+position is preserved. Existing shortcuts addressed to `omarchy.weather` follow
+the enabled replacement. No packaged Omarchy files are overwritten.
+
+If the built-in weather is not in your bar, the plugin is added to the center
+by default (or your selected section). Installing without enabling it leaves
+the bar unchanged.
+
+**Existing installations are not migrated.** Updating an already-enabled
+Just Right Weather installation leaves its current layout untouched, including
+any duplicate weather icons. This release does not automatically remove them.
+After updating, built-in weather shortcuts follow the enabled replacement, and
+disabling or removing it restores the built-in widget even if you previously
+removed that widget yourself.
 
 Move it to your preferred bar section:
 
@@ -213,14 +233,26 @@ omarchy plugin remove io.github.daniellopez12.just-right-weather
 ```
 
 Removal leaves the shared Omarchy weather location and the local forecast cache
-intact. If you explicitly disabled the built-in weather widget earlier, restore
-it with:
+intact. Disabling the enabled replacement restores the built-in weather in its
+bar position, carrying over its settings; removing an enabled replacement does
+the same. You can also switch back explicitly with:
 
 ```sh
 omarchy plugin enable omarchy.weather --section center
 ```
 
 ## Release notes
+
+### 1.0.8 - Replace built-in weather on new installs
+
+Declares the supported `omarchy.clonedFrom: "omarchy.weather"` relationship.
+New installs replace the built-in bar entry when enabled, preserve its settings,
+and use the installer's left/center/right selection without leaving a second
+weather icon. Without an explicit placement, the original position is retained.
+The built-in widget is restored when the replacement is disabled or removed.
+Omarchy's existing shortcut routing follows the replacement. There is no
+installation hook, runtime layout rewrite, or automatic layout transition for
+existing installations.
 
 ### 1.0.7 - Manifest-driven version label
 

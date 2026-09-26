@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "io.github.daniellopez12.just-right-weather",
   "name": "Just Right Weather",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "author": "daniellopez12",
   "license": "MIT",
   "description": "Just enough weather: a scrollable 48-hour forecast, rain chance and amount, sunrise and sunset, and three days ahead.",
@@ -11,6 +11,9 @@
   ],
   "entryPoints": {
     "barWidget": "BarWidget.qml"
+  },
+  "omarchy": {
+    "clonedFrom": "omarchy.weather"
   },
   "barWidget": {
     "displayName": "Just Right Weather",

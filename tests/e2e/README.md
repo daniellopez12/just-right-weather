@@ -6,6 +6,23 @@ Run from the repository root:
 node --test tests/qml-network.test.cjs
 ```
 
+The replacement contract can also be checked against the installed Omarchy
+registry (defaults to `/usr/share/omarchy`, or `OMARCHY_PATH`):
+
+```sh
+node --test tests/plugin-replacement.test.cjs
+```
+
+This copies the host's `PluginRegistry.qml` and `Util.qml` unchanged into a
+private native harness. Only automatic scan/watcher startup is overridden; real
+scan parsing, enable/disable, placement and shortcut resolution run against an
+in-memory configuration. It covers new-install replacement, settings/position
+preservation without a placement, source restoration, all nine source/selected
+section combinations (including choosing the same section), exactly one weather
+widget after installation, absent built-in weather,
+and upgrade rescans leaving existing duplicate layouts untouched. No live
+plugin, bar configuration or installed file is changed.
+
 Requires Linux, Node.js (the built-in test runner), and
 `/usr/bin/{quickshell,curl,python3}` with Qt Quick and its offscreen platform
 plugin. The suite takes approximately two to three minutes. Missing prerequisites
