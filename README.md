@@ -60,9 +60,9 @@ If no placement is supplied (for example, when enabling later with
 position is preserved. Existing shortcuts addressed to `omarchy.weather` follow
 the enabled replacement. No packaged Omarchy files are overwritten.
 
-If the built-in weather is not in your bar, the plugin is added to the center
-by default (or your selected section). Installing without enabling it leaves
-the bar unchanged.
+If the built-in weather is not in your bar, the plugin is added to `centerEnd`,
+beside the clock, by default (or your selected section). Installing without
+enabling it leaves the bar unchanged.
 
 **Existing installations are not migrated.** Updating an already-enabled
 Just Right Weather installation leaves its current layout untouched, including
@@ -71,11 +71,15 @@ After updating, built-in weather shortcuts follow the enabled replacement, and
 disabling or removing it restores the built-in widget even if you previously
 removed that widget yourself.
 
-Move it to your preferred bar section:
+Move it to your preferred bar section (`centerEnd` keeps it beside the clock
+without pushing the clock off center):
 
 ```sh
-omarchy bar move io.github.daniellopez12.just-right-weather --section center
+omarchy bar move io.github.daniellopez12.just-right-weather --section centerEnd
 ```
+
+Top, bottom, left, and right bars are supported; on a vertical bar the icon
+spans the bar's width and keeps its compact slot along the bar.
 
 ## Usage
 
@@ -242,6 +246,16 @@ omarchy plugin enable omarchy.weather --section center
 ```
 
 ## Release notes
+
+### 1.0.9 - Omarchy 4.5 / 4.6+ and Qt 6.12 compatibility
+
+Qt 6.12 adds a `QtQuick.Color` singleton that can shadow the shell's color
+singleton, so the popup and hourly strip now import `qs.Commons as Commons` and
+read `Commons.Color` explicitly. New installs default to `centerEnd`, beside
+the clock, matching how Omarchy 4.5+ treats `center`. The bar widget sizes
+itself explicitly for left/right (vertical) bars. Existing layouts are not
+changed. The native replacement regression now builds its fixture from the
+host's full section list (`centerBegin`, `centerEnd`, `tray`).
 
 ### 1.0.8 - Replace built-in weather on new installs
 

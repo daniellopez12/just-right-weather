@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 import "Network.js" as Network
@@ -14,7 +15,7 @@ Panel {
 
   property var anchorItem: null
   property bool openedFromHotkey: false
-  readonly property color foreground: Color.popups.text
+  readonly property color foreground: Commons.Color.popups.text
   readonly property string fontFamily: root.bar ? root.bar.fontFamily : Style.font.family
   property string pluginVersion: ""
   property bool versionReadInFlight: false
@@ -1082,7 +1083,7 @@ Panel {
               height: Style.space(18)
               anchors.verticalCenter: parent.verticalCenter
               radius: Math.min(4, Style.cornerRadius)
-              color: !root.savingLocation && clearLocationArea.containsMouse ? Style.hoverFillFor(root.foreground, Color.accent) : "transparent"
+              color: !root.savingLocation && clearLocationArea.containsMouse ? Style.hoverFillFor(root.foreground, Commons.Color.accent) : "transparent"
 
               Text {
                 textFormat: Text.PlainText
@@ -1239,7 +1240,7 @@ Panel {
             width: parent.width
             height: suggestionRow.implicitHeight + Style.space(12)
             radius: Style.cornerRadius
-            color: index === root.suggestionIndex ? Style.hoverFillFor(root.foreground, Color.accent) : "transparent"
+            color: index === root.suggestionIndex ? Style.hoverFillFor(root.foreground, Commons.Color.accent) : "transparent"
 
             Column {
               id: suggestionRow
@@ -1254,7 +1255,7 @@ Panel {
                 width: parent.width
                 elide: Text.ElideRight
                 text: modelData.name
-                color: index === root.suggestionIndex ? Style.hoverStateColor(root.foreground, Color.accent) : root.foreground
+                color: index === root.suggestionIndex ? Style.hoverStateColor(root.foreground, Commons.Color.accent) : root.foreground
                 font.family: root.fontFamily
                 font.pixelSize: Style.font.body
               }

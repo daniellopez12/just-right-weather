@@ -50,8 +50,11 @@ BarWidget {
     if (panelLoader.item) panelLoader.item.closeForPopoutSwitch()
   }
 
-  implicitWidth: button.implicitWidth
-  implicitHeight: button.implicitHeight
+  // On a left/right bar the slot spans the bar's thickness (barSize) and the
+  // icon keeps its status-slot length along the bar; on top/bottom bars the
+  // axes swap. The icon is fixed-size, so fixedEdge needs no handling.
+  implicitWidth: root.vertical ? root.barSize : button.implicitWidth
+  implicitHeight: root.vertical ? button.implicitHeight : root.barSize
 
   onBarChanged: injectPanel()
   onSettingsChanged: injectPanel()
