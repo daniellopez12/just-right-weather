@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell
+import qs.Commons
 import "host" as Host
 
 ShellRoot {
@@ -30,8 +31,12 @@ ShellRoot {
     }
 
     function layout(section, entry) {
+        // Every section the host knows (Omarchy 4.5+ adds centerBegin/centerEnd/tray),
+        // so registry writes that normalize the layout shape don't read as changes.
+        var sections = {}
+        Util.barSections.forEach(function(name) { sections[name] = [] })
         var value = {
-            bar: { layout: { left: [], center: [], right: [] } },
+            bar: { layout: sections },
             plugins: [], disabledPlugins: [], customSetting: { keep: true }
         }
         value.bar.layout[section] = ["omarchy.clock", entry, "omarchy.tray"]
@@ -112,7 +117,8 @@ ShellRoot {
 
         config = { bar: { layout: { left: [], center: ["omarchy.clock"], right: [] } }, plugins: [] }
         registry.setEnabled(pluginId, true, {})
-        check(config.bar.layout.center[1].id === pluginId, "absent source uses default section")
+        check(config.bar.layout.center.length === 1 && config.bar.layout.centerEnd[0].id === pluginId,
+            "absent source uses centerEnd beside the clock")
 
         config = layout("center", sourceId)
         config.bar.layout.center.push({ id: pluginId, unit: "metric" })
